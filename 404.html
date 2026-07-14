@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<script type="module">
+import init, * as bindings from '/petersky-dev-87dd1ba84b7f2b34.js';
+const wasm = await init({ module_or_path: '/petersky-dev-87dd1ba84b7f2b34_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    <link rel="stylesheet" href="/main-be0cb3680b3ccb03.css" integrity="sha384-7/6YyY2xC/EmYKmTADUSnWb6xXk19KVx56DfggVQPZWzywysE71eEA4yBQS1eY8Y"/>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JoJo Petersky Dev</title>
+<link rel="modulepreload" href="/petersky-dev-87dd1ba84b7f2b34.js" crossorigin="anonymous" integrity="sha384-OH2ED2z+fxtivZ4dlnUtrXsu7nikAubALTQRUbyeq4zZJskqWBMFZYapwyGVS2sP"><link rel="preload" href="/petersky-dev-87dd1ba84b7f2b34_bg.wasm" crossorigin="anonymous" integrity="sha384-iCqLWsWJVSDS1BAxtcJBfK4RgQ0S7Q8E2g4yQzzE1dbXFfVfV540EVdCzZvmezQM" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>

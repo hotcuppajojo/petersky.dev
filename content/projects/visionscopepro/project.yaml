@@ -1,0 +1,86 @@
+schema_version: "1.0"
+id: visionscopepro
+slug: visionscopepro
+title: VisionScopePro
+subtitle: XR vision-testing research platform for headset-based experiment workflows.
+project_type: research_software
+status: active
+maturity: research_prototype
+featured: true
+visibility: public
+summary: XR vision-testing research platform for repeatable headset-based experiment workflows.
+role: Research software developer and sole Unreal developer for the final year of lab work.
+timeline:
+  start: "2024"
+  end: "2026"
+  display: 2024–2026
+organization:
+  name: University of Nevada, Reno
+  department: Human-Machine Perception Lab
+problem: Vision research workflows needed repeatable headset-based testing, participant profiles, tutorials, test sequencing, exportable results, and reusable deployment across devices.
+contribution: Built the VisionScopePro application architecture, including participant profiles, settings, launch flow, JSON save/load, CSV export, calibration support, test sequencing, result workflows, menus, debug tools, packaging, and headset deployment.
+outcomes:
+  - Turned isolated headset tests into a reusable research application with profile management, repeatable test flow, and structured data export.
+ownership:
+  built:
+    - Application architecture
+    - Participant profiles
+    - Settings system
+    - Launcher flow
+    - JSON save/load
+    - CSV export
+    - Test sequencing
+    - Menu system
+    - Result workflows
+    - Build and packaging workflow
+  integrated:
+    - RAPD
+    - Dynamic Visual Acuity
+    - Contrast Sensitivity
+    - Color Vision
+    - Smooth Pursuit
+    - Calibration
+    - Metamorphopsia
+  modified:
+    - Standalone headset deployment
+    - GameInstance architecture
+    - UI framework
+    - PICO deployment support
+  pre_existing:
+    - Original RAPD project
+    - Original test levels before VisionScopePro integration
+attribution:
+  based_on: Pre-existing vision-test prototypes and research workflows from the Human-Machine Perception Lab.
+  authors: []
+  contribution_boundary: This case study describes JoJo Petersky's application architecture, integration, data workflow, and deployment work; it does not claim authorship of the underlying vision tests or pre-existing lab prototypes.
+  license_note: No public license is asserted for the lab's research software or materials.
+technologies:
+  - Unreal Engine
+  - C++
+  - Blueprints
+  - Python
+  - OpenXR
+  - PICO XR SDK
+  - SRanipal
+  - JSON
+  - CSV
+  - Android APK
+skills:
+  - Research software development
+  - XR application architecture
+  - Multi-device deployment
+  - Data export workflows
+  - UI systems
+  - Experimental workflow design
+research:
+  - Vision science
+  - XR-based testing
+  - Human-computer interaction
+links: []
+sections_manifest: sections.yaml
+tags:
+  - xr
+  - unreal-engine
+  - research-software
+  - vision-testing
+  - eye-tracking

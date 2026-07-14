@@ -19,6 +19,7 @@ playwright/.cache/
 
 # Max OS X Finder files
 .DS_Store
+__MACOSX/
 
 # Log files
 npm-debug.log*
@@ -31,3 +32,6 @@ style/*.css.map
 
 # Trunk temporary files
 /.trunk
+
+# Local review bundle
+/Archive.zip

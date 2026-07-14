@@ -1,72 +1,41 @@
-<picture>
-    <source srcset="https://raw.githubusercontent.com/leptos-rs/leptos/main/docs/logos/Leptos_logo_Solid_White.svg" media="(prefers-color-scheme: dark)">
-    <img src="https://raw.githubusercontent.com/leptos-rs/leptos/main/docs/logos/Leptos_logo_RGB.svg" alt="Leptos Logo">
-</picture>
+# petersky.dev
 
-# Leptos Starter Template
+JoJo Petersky's Leptos portfolio and public project knowledge base.
 
-This is a template for use with the [Leptos](https://github.com/leptos-rs/leptos) web framework and the [cargo-leptos](https://github.com/akesson/cargo-leptos) tool.
+## Development
 
-## Creating your template repo
+The repository uses the pinned Rust toolchain and Trunk version checked into the project. Trunk is the canonical SCSS compiler for both development and deployment.
 
-If you don't have `cargo-leptos` installed you can install it with
-
-`cargo install cargo-leptos --locked`
-
-Then run
-
-`cargo leptos new --git leptos-rs/start`
-
-to generate a new project template (you will be prompted to enter a project name).
-
-`cd {projectname}`
-
-to go to your newly created project.
-
-Of course, you should explore around the project structure, but the best place to start with your application code is in `src/app.rs`.
-
-## Running your project
-
-`cargo leptos watch`  
-By default, you can access your local project at `http://localhost:3000`
-
-## Installing Additional Tools
-
-By default, `cargo-leptos` uses `nightly` Rust, `cargo-generate`, and `sass`. If you run into any trouble, you may need to install one or more of these tools.
-
-1. `rustup toolchain install nightly --allow-downgrade` - make sure you have Rust nightly
-2. `rustup target add wasm32-unknown-unknown` - add the ability to compile Rust to WebAssembly
-3. `cargo install cargo-generate` - install `cargo-generate` binary (should be installed automatically in future)
-4. `npm install -g sass` - install `dart-sass` (should be optional in future)
-
-## Executing a Server on a Remote Machine Without the Toolchain
-After running a `cargo leptos build --release` the minimum files needed are:
-
-1. The server binary located in `target/server/release`
-2. The `site` directory and all files within located in `target/site`
-
-Copy these files to your remote server. The directory structure should be:
-```text
-leptos_start
-site/
+```bash
+trunk serve
 ```
-Set the following environment variables (updating for your project as needed):
-```sh
-export LEPTOS_OUTPUT_NAME="leptos_start"
-export LEPTOS_SITE_ROOT="site"
-export LEPTOS_SITE_PKG_DIR="pkg"
-export LEPTOS_SITE_ADDR="127.0.0.1:3000"
-export LEPTOS_RELOAD_PORT="3001"
+
+The development site is available at `http://127.0.0.1:8080` by default.
+
+Run the verification suites with:
+
+```bash
+cargo fmt --all -- --check
+cargo test --workspace --all-features
+trunk build --release
+npm ci --prefix end2end
+npm --prefix end2end test
 ```
-Finally, run the server binary.
 
-## Notes about CSR and Trunk:
-Although it is not recommended, you can also run your project without server integration using the feature `csr` and `trunk serve`:
+The root npm Sass scripts remain available only as an optional standalone local watcher; their ignored `style/main.css` output is not part of the Trunk build or deployment pipeline.
 
-`trunk serve --open --features csr`
+## Project content
 
-This may be useful for integrating external tools which require a static site, e.g. `tauri`.
+Public project records live under `content/projects/`. Each project uses strict schema version `1.0` metadata, a section manifest, and public Markdown bodies. The build-time content compiler validates and converts these sources into static Rust values and precompiled HTML; the browser performs no YAML deserialization or Markdown compilation.
 
-## Licensing
+See [docs/content-system.md](docs/content-system.md) for the content contract, privacy boundary, media deferral, and CSR routing behavior.
 
-This template itself is released under the Unlicense. You should replace the LICENSE for your own application with an appropriate license if you plan to release it publicly.
+Private Career Knowledge Base records, evidence mappings, résumé material, interview notes, and unpublished media are intentionally excluded from this repository's public content input.
+
+## Deployment
+
+GitHub Actions builds the client-rendered Trunk application and publishes `target/site/pkg` to GitHub Pages. A generated `404.html` shell provides the static-host fallback required for direct client-side routes. Unknown paths render the application's Not Found view; HTTP response status remains host-controlled.
+
+## License
+
+See [LICENSE](LICENSE).

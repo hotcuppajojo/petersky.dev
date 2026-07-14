@@ -1,0 +1,108 @@
+schema_version: '1.0'
+project_id: comiccontours
+sections:
+- id: overview
+  title: Overview
+  file: overview.md
+  visibility: public
+  order: 10
+  featured: true
+  summary: Project purpose, result, and attribution.
+- id: problem-context
+  title: Problem and Constraints
+  file: problem-and-context.md
+  visibility: public
+  order: 20
+  featured: true
+  summary: Why the integration was difficult.
+- id: my-role
+  title: My Role
+  file: my-role.md
+  visibility: public
+  order: 30
+  featured: true
+  summary: Exact ownership and team boundaries.
+- id: architecture
+  title: System Architecture
+  file: architecture.md
+  visibility: public
+  order: 40
+  featured: true
+  summary: Application and ML data flows.
+- id: landmarking
+  title: Landmarking Pipeline
+  file: landmarking-pipeline.md
+  visibility: public
+  order: 50
+  featured: true
+  summary: The 68-point geometry and serialization layer.
+- id: landmark-style
+  title: Landmark-to-Style Integration
+  file: landmark-to-style-integration.md
+  visibility: public
+  order: 60
+  featured: true
+  summary: The custom representation bridge into StyleCariGAN.
+- id: modernization
+  title: StyleCariGAN Modernization
+  file: stylecarigan-modernization.md
+  visibility: public
+  order: 70
+  featured: true
+  summary: Making legacy research code run in a newer environment.
+- id: testing
+  title: Testing Strategy
+  file: testing.md
+  visibility: public
+  order: 80
+  featured: true
+  summary: Test ownership, scope, and present archive status.
+- id: website
+  title: Website and Documentation
+  file: website-and-documentation.md
+  visibility: public
+  order: 90
+  featured: false
+  summary: The public project site and documentation workflow.
+- id: results
+  title: Results and Evidence
+  file: results-and-evidence.md
+  visibility: public
+  order: 100
+  featured: true
+  summary: What was demonstrated and what was not measured.
+- id: challenges
+  title: Technical Challenges
+  file: challenges.md
+  visibility: public
+  order: 110
+  featured: false
+  summary: Hard problems encountered during integration.
+- id: decisions
+  title: Engineering Decisions
+  file: engineering-decisions.md
+  visibility: public
+  order: 120
+  featured: false
+  summary: Tradeoffs and rationale.
+- id: ethics
+  title: Ethics and Accessibility
+  file: ethics-and-accessibility.md
+  visibility: public
+  order: 130
+  featured: false
+  summary: Consent, privacy, bias, and accessibility considerations.
+- id: timeline
+  title: Project Timeline
+  file: timeline.md
+  visibility: public
+  order: 140
+  featured: false
+  summary: Evolution from application refactoring to GAN integration.
+- id: lessons
+  title: Lessons Learned
+  file: lessons-learned.md
+  visibility: public
+  order: 150
+  featured: false
+  summary: What the project changed about my engineering practice.

@@ -1,0 +1,19 @@
+flowchart LR
+    U[User] --> UI[Desktop UI]
+    UI --> CONSENT[Consent and image acquisition]
+    CONSENT --> IMG[Portrait image]
+    UI --> AUTH[SQLite and bcrypt account workflow]
+
+    IMG --> LM[dlib 68-point landmarking]
+    LM --> GEO[CSV / NumPy / .pts geometry]
+    GEO --> STATS[Feature statistics]
+    STATS --> AUG[OpenCV masks, resizing, blending]
+    AUG --> OUT1[Deterministic caricature]
+
+    GEO --> MAP[LandmarksToStyles model]
+    MAP --> STYLE[Learned style representation]
+    STYLE --> GAN[Modernized StyleCariGAN]
+    GAN --> OUT2[GAN caricature]
+
+    OUT1 --> HISTORY[Image history / download / delete]
+    OUT2 --> HISTORY

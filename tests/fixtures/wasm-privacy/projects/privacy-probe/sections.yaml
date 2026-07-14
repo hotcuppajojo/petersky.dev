@@ -1,0 +1,24 @@
+schema_version: "1.0"
+project_id: privacy-probe
+sections:
+  - id: public-control
+    title: Public Control
+    file: public.md
+    visibility: public
+    order: 10
+    featured: true
+    summary: Positive control that must reach the probe WASM.
+  - id: private-control
+    title: Private Control
+    file: private.md
+    visibility: private
+    order: 20
+    featured: false
+    summary: Private control that must not be opened or emitted.
+  - id: draft-control
+    title: Draft Control
+    file: draft.md
+    visibility: draft
+    order: 30
+    featured: false
+    summary: Draft control that must not be opened or emitted.

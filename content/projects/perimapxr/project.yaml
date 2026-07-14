@@ -1,0 +1,75 @@
+schema_version: "1.0"
+id: perimapxr
+slug: perimapxr
+title: PeriMapXR
+subtitle: XR visual-field/perimetry research tool for headset-based patient testing.
+project_type: research_software
+status: active
+maturity: research_prototype
+featured: true
+visibility: public
+summary: XR visual-field/perimetry research tool for headset-based patient testing.
+role: Primary developer for the PeriMapXR test application and visual-field interaction system.
+timeline:
+  start: "2024"
+  end: "2026"
+  display: 2024–2026
+organization:
+  name: University of Nevada, Reno
+  department: Human-Machine Perception Lab
+problem: Visual-field testing in XR required precise spatial presentation, repeatable patient workflows, fixation guidance, result capture, and exportable data.
+contribution: Built the PeriMapXR application, including patient profiles, settings, test flow, result storage, CSV/JSON export, menus, deployment builds, and custom shaders for concentric visual-field rings that followed a spherical field and narrowed into a fixation point.
+outcomes:
+  - Created a standalone headset-based perimetry workflow suitable for research and clinical-style visual-field testing scenarios.
+ownership:
+  built:
+    - Perimetry test application
+    - Patient profile workflow
+    - Visual-field interaction system
+    - Custom spherical ring shaders
+    - Fixation-point workflow
+    - CSV export
+    - JSON save/load
+    - Deployment builds
+  integrated:
+    - Headset-based testing workflow
+    - Patient result flow
+    - Standalone APK deployment
+  modified:
+    - Visual stimulus presentation
+    - Menu flow
+    - Testing workflow
+  pre_existing: []
+attribution:
+  based_on: Perimetry and visual-field research workflows from the Human-Machine Perception Lab.
+  authors: []
+  contribution_boundary: This case study describes JoJo Petersky's application, workflow, shader, data-export, and deployment work; it does not claim authorship of the underlying perimetry methods or broader lab research.
+  license_note: No public license is asserted for the lab's research software or materials.
+technologies:
+  - Unreal Engine
+  - C++
+  - Blueprints
+  - Custom Shaders
+  - OpenXR
+  - PICO
+  - JSON
+  - CSV
+  - Android APK
+skills:
+  - XR development
+  - Shader development
+  - Research workflow design
+  - Data export
+  - Visual stimulus presentation
+research:
+  - Perimetry
+  - Visual field testing
+  - XR-based clinical workflows
+links: []
+sections_manifest: sections.yaml
+tags:
+  - xr
+  - unreal-engine
+  - perimetry
+  - shaders
+  - vision-testing

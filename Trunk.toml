@@ -7,4 +7,4 @@ source = "style/main.scss"
 output = "style/main.css"
 
 [watch]
-paths = ["src", "assets", "style"]
+paths = ["src", "content", "content-schemas", "tools/content-compiler", "build.rs", "assets", "style"]

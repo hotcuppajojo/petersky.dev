@@ -1,0 +1,38 @@
+schema_version: "1.0"
+project_id: visionscopepro
+sections:
+  - id: overview
+    title: VisionScopePro
+    file: overview.md
+    visibility: public
+    order: 10
+    featured: true
+    summary: Platform purpose, research context, and project role.
+  - id: technical-details
+    title: Technical Details
+    file: technical-details.md
+    visibility: public
+    order: 20
+    featured: true
+    summary: Application architecture, integrated tests, and deployment stack.
+  - id: my-contributions
+    title: My Contributions
+    file: my-contributions.md
+    visibility: public
+    order: 30
+    featured: true
+    summary: Application, data, test-integration, and deployment work.
+  - id: challenges
+    title: Challenges
+    file: challenges.md
+    visibility: public
+    order: 40
+    featured: false
+    summary: Research workflow, data, deployment, and maintainability challenges.
+  - id: engineering-decisions
+    title: Engineering Decisions
+    file: engineering-decisions.md
+    visibility: public
+    order: 50
+    featured: false
+    summary: Decisions behind structured output and an integrated application.

@@ -1,0 +1,13 @@
+flowchart TD
+    A[Portrait] --> B[68 landmark points]
+    B --> C[Flatten to 136 coordinates]
+    C --> D[Initial linear projection]
+    D --> E[Residual fully connected blocks]
+    E --> F[Style-vector projection]
+    F --> G[StyleCariGAN handoff]
+    G --> H[Generated caricature]
+
+    I[Original image] --> J[Training pair]
+    K[GAN target image] --> J
+    B --> J
+    J --> D

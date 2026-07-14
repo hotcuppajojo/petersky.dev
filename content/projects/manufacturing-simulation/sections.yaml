@@ -1,0 +1,38 @@
+schema_version: "1.0"
+project_id: manufacturing-simulation
+sections:
+  - id: overview
+    title: Manufacturing Simulation
+    file: overview.md
+    visibility: public
+    order: 10
+    featured: true
+    summary: Aerospace investment-casting simulation and process-improvement context.
+  - id: technical-details
+    title: Technical Details
+    file: technical-details.md
+    visibility: public
+    order: 20
+    featured: true
+    summary: Simulation, design, scanning, prototyping, and analysis methods.
+  - id: my-contributions
+    title: My Contributions
+    file: my-contributions.md
+    visibility: public
+    order: 30
+    featured: true
+    summary: Simulation, tooling, investigation, and cross-functional engineering work.
+  - id: challenges
+    title: Challenges
+    file: challenges.md
+    visibility: public
+    order: 40
+    featured: false
+    summary: Manufacturing, reliability, traceability, and communication constraints.
+  - id: engineering-decisions
+    title: Engineering Decisions
+    file: engineering-decisions.md
+    visibility: public
+    order: 50
+    featured: false
+    summary: Connecting simulation evidence to real manufacturing decisions.

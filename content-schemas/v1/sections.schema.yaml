@@ -1,0 +1,52 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://petersky.dev/schemas/v1/sections.schema.yaml
+title: Project Section Manifest
+type: object
+additionalProperties: false
+required:
+- schema_version
+- project_id
+- sections
+properties:
+  schema_version:
+    const: '1.0'
+  project_id:
+    type: string
+    pattern: ^[a-z0-9][a-z0-9-]*$
+  sections:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - title
+      - file
+      - visibility
+      - order
+      - featured
+      - summary
+      properties:
+        id:
+          type: string
+          pattern: ^[a-z0-9][a-z0-9-]*$
+        title:
+          type: string
+          minLength: 1
+        file:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]*\.md$
+        visibility:
+          enum:
+          - public
+          - draft
+          - private
+        order:
+          type: integer
+          minimum: 0
+        featured:
+          type: boolean
+        summary:
+          type: string
+          minLength: 1

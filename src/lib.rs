@@ -1,4 +1,5 @@
 pub mod app;
+pub mod content;
 
 #[cfg(feature = "hydrate")]
 // ensure web_sys symbols are linked so wasm-bindgen emits required browser intrinsics for deployed builds

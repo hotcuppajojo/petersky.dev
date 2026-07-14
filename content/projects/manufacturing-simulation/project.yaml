@@ -1,0 +1,72 @@
+schema_version: "1.0"
+id: manufacturing-simulation
+slug: manufacturing-simulation
+title: Manufacturing Simulation
+subtitle: Aerospace investment-casting simulation and process-improvement work.
+project_type: engineering_software
+status: completed
+maturity: production
+featured: true
+visibility: public
+summary: Aerospace investment-casting simulation and process-improvement work combining CAD, defect analysis, and prototyping.
+role: Modeling engineer supporting aerospace casting design, simulation, tooling, and defect investigation.
+timeline:
+  start: "2014"
+  end: "2020"
+  display: 2014–2020
+organization:
+  name: PCC Structurals
+problem: Aerospace casting projects required manufacturability review, solidification analysis, defect investigation, tooling support, and process updates across engineering, manufacturing, and quality teams.
+contribution: Used casting simulation, CAD, 3D scanning, 3D printing, statistical analysis, and root-cause investigation to support gating/tree design, fixtures, rapid prototype tooling, process changes, and engineering recommendations.
+outcomes:
+  - Supported engineering, manufacturing, and quality teams with simulation-informed process improvements and tooling updates.
+ownership:
+  built:
+    - Gating/tree design updates
+    - Fixtures
+    - Rapid prototype tooling workflows
+    - Simulation-informed process recommendations
+  integrated:
+    - CAD workflows
+    - Casting simulation workflows
+    - 3D scanning
+    - 3D printing
+    - Manufacturing feedback
+  modified:
+    - Tooling designs
+    - Process assumptions
+    - Investment tree designs
+    - Engineering packages
+  pre_existing:
+    - PCC manufacturing process
+    - Customer part requirements
+    - Existing aerospace casting workflows
+attribution:
+  based_on: Existing PCC Structurals manufacturing processes, customer requirements, and cross-functional engineering workflows.
+  authors: []
+  contribution_boundary: This case study describes JoJo Petersky's work as a modeling engineer within employer-owned processes and cross-functional teams; it does not claim ownership of PCC processes, customer designs, or colleagues' contributions.
+  license_note: No proprietary source files, customer data, or employer-owned engineering artifacts are published.
+technologies:
+  - Casting Simulation
+  - CAD
+  - SolidWorks
+  - 3D Scanning
+  - 3D Printing
+  - Statistical Analysis
+  - Root Cause Analysis
+  - Investment Casting
+skills:
+  - Manufacturing engineering
+  - Simulation-informed process improvement
+  - Root-cause analysis
+  - Tooling design
+  - Cross-functional engineering communication
+research: []
+links: []
+sections_manifest: sections.yaml
+tags:
+  - manufacturing-engineering
+  - aerospace
+  - investment-casting
+  - simulation
+  - cad

@@ -63,26 +63,63 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-
-      - name: Install npm Dependencies
-        run: npm ci
+          cache-dependency-path: end2end/package-lock.json
 
       - name: Lint Rust Codebase
         run: cargo fmt -- --check
 
       - name: Run Rust Tests
-        run: cargo test --release
+        run: cargo test --workspace --all-features --release
 
-      - name: Compile SCSS to CSS
-        run: npm run build:sass
+      - name: Install End-to-End Test Dependencies
+        run: npm ci --prefix end2end
+
+      - name: Install Playwright Chromium
+        run: npx --prefix end2end playwright install --with-deps chromium
+
+      - name: Run End-to-End Tests
+        run: npm --prefix end2end test
+
+      - name: Build Privacy Filtering Probe
+        run: |
+          private_body=tests/fixtures/wasm-privacy/projects/privacy-probe/private.md
+          draft_body=tests/fixtures/wasm-privacy/projects/privacy-probe/draft.md
+
+          grep -Fqx 'PRIVATE_SECTION_SENTINEL_9A3C' "$private_body"
+          grep -Fqx 'DRAFT_SECTION_SENTINEL_E81F' "$draft_body"
+
+          chmod 000 "$private_body" "$draft_body"
+          trap 'chmod 644 "$private_body" "$draft_body"' EXIT
+
+          PETERSKY_CONTENT_PROJECTS_ROOT=tests/fixtures/wasm-privacy/projects \
+            trunk build --release --dist target/privacy-wasm-probe
+
+          wasm=(target/privacy-wasm-probe/*.wasm)
+          if [ "${#wasm[@]}" -eq 0 ]; then
+            echo "privacy probe produced no WASM artifact"
+            exit 1
+          fi
+          if ! grep -aFq 'PUBLIC_SECTION_SENTINEL_52C7' "${wasm[@]}"; then
+            echo "public control sentinel was not embedded in the privacy-probe WASM"
+            exit 1
+          fi
+          if grep -aE 'PRIVATE_SECTION_SENTINEL_9A3C|DRAFT_SECTION_SENTINEL_E81F' "${wasm[@]}"; then
+            echo "private or draft sentinel was embedded in the privacy-probe WASM"
+            exit 1
+          fi
 
       - name: Build Site with Trunk
         run: trunk build --release
 
-      - name: Move Compiled CSS to Deployment Directory
+      - name: Verify Privacy Fixture Is Absent from Production WASM
         run: |
-          mkdir -p target/site/pkg/style
-          cp style/main.css target/site/pkg/style/
+          if grep -aE 'PUBLIC_SECTION_SENTINEL_52C7|PRIVATE_SECTION_SENTINEL_9A3C|DRAFT_SECTION_SENTINEL_E81F' target/site/pkg/*.wasm; then
+            echo "privacy-probe content was embedded in the production WASM"
+            exit 1
+          fi
+
+      - name: Configure GitHub Pages CSR Fallback
+        run: cp target/site/pkg/index.html target/site/pkg/404.html
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

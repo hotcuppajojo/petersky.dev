@@ -1,0 +1,38 @@
+schema_version: "1.0"
+project_id: perimapxr
+sections:
+  - id: overview
+    title: PeriMapXR
+    file: overview.md
+    visibility: public
+    order: 10
+    featured: true
+    summary: Tool purpose, visual-field context, and project role.
+  - id: technical-details
+    title: Technical Details
+    file: technical-details.md
+    visibility: public
+    order: 20
+    featured: true
+    summary: Runtime stack, data export, and the spherical-ring shader system.
+  - id: my-contributions
+    title: My Contributions
+    file: my-contributions.md
+    visibility: public
+    order: 30
+    featured: true
+    summary: Application, patient workflow, shader, export, and deployment work.
+  - id: challenges
+    title: Challenges
+    file: challenges.md
+    visibility: public
+    order: 40
+    featured: false
+    summary: Spatial presentation, repeatability, export, and deployment challenges.
+  - id: engineering-decisions
+    title: Engineering Decisions
+    file: engineering-decisions.md
+    visibility: public
+    order: 50
+    featured: false
+    summary: Rationale for a custom shader-based stimulus presentation approach.

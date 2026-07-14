@@ -1,0 +1,195 @@
+schema_version: '1.0'
+id: comiccontours
+slug: comiccontours
+title: ComicContours
+subtitle: Geometry-conditioned caricature generation through facial landmarks and
+  StyleCariGAN
+project_type: machine_learning
+status: completed
+maturity: research_prototype
+featured: true
+visibility: public
+summary: A senior-design research prototype that connected 68-point facial geometry
+  to an existing caricature generator through a custom landmark-to-style integration
+  layer, supported by a tested desktop application, a public project website, and
+  a working Innovation Day demonstration.
+role: Machine learning integration and software engineer; primary engineer for the
+  project website, automated test suite, landmarking updates, StyleCariGAN modernization,
+  and landmark-to-style pipeline.
+timeline:
+  start: 2024-01
+  end: 2024-05
+  display: Spring 2024
+organization:
+  name: University of Nevada, Reno
+  department: Department of Computer Science and Engineering
+  program: CS 426 Senior Projects in Computer Science
+team:
+  type: academic_team
+  name: Team 7
+  members:
+  - id: rhiannon-barber
+    name: Rhiannon Barber
+    role: Team member
+    contribution_summary: Statistical feature analysis and manual image-augmentation
+      work.
+  - id: karly-amanna
+    name: Karly Amanna
+    role: Team member
+    contribution_summary: Desktop UI, user workflows, and account/security features.
+  - id: jojo-petersky
+    name: JoJo Petersky
+    role: Machine learning integration and software engineer
+    contribution_summary: Website, automated tests, landmarking updates, repository
+      refactoring, StyleCariGAN modernization, and the landmark-to-style integration
+      pipeline.
+problem: The team needed to turn uploaded portraits into recognizable caricatures
+  while preserving identity, supporting a complete user workflow, and bridging deterministic
+  facial-geometry analysis with a legacy research GAN whose runtime and input representations
+  did not match the application.
+contribution: 'Designed and implemented the software boundary between facial landmarks
+  and StyleCariGAN: updated the landmark pipeline, serialized 68-point geometry for
+  training, built the landmark-to-style model and its data/training/inference utilities,
+  modernized the legacy generator environment, authored the full test suite, and built
+  and deployed the project website.'
+outcomes:
+- Completed and demonstrated a desktop senior-design prototype with image upload,
+  consent, landmarking, deterministic augmentation, GAN-backed generation, and image-history
+  workflows at UNR Innovation Day 2024.
+- Built and trained a landmark-to-style research subsystem that converted 136 flattened
+  landmark coordinates into learned style representations; preserved source, five
+  trained checkpoints, and a generator-handoff path document the work.
+- Created a 14-module canonical automated test suite containing 86 test cases across
+  landmarking, image processing, utilities, augmentation, and ML integration.
+- Published the complete project website through GitHub Pages with a custom domain
+  and accessibility-oriented presentation.
+ownership:
+  built:
+  - Complete project website, content, GitHub Pages deployment, and custom-domain
+    configuration
+  - Complete automated test suite and integration-test scaffolding
+  - Landmark-to-style-vector model, dataset loader, training loop, validation loop,
+    checkpoint loading, and inference utilities
+  - Landmark serialization bridge from 68-point detections to standard .pts training
+    files
+  - Experimental generator wrapper that invoked the landmark mapping model before
+    StyleCariGAN generation
+  - Linux-based GAN integration workflow and GPU-memory-management experiments
+  integrated:
+  - Pre-existing StyleCariGAN generator and checkpoints
+  - dlib 68-point facial-landmark predictor
+  - Original and GAN-generated image pairs with .pts geometry for model training
+  - OpenCV/NumPy augmentation and feature-analysis subsystems
+  - PyTorch/CUDA inference and training environment
+  modified:
+  - Legacy StyleCariGAN code for a newer Linux, CUDA, PyTorch, Pillow, and package
+    environment
+  - Facial-landmark detection, validation, annotation, CSV/NumPy output, and .pts
+    generation code
+  - Repository imports, path resolution, module boundaries, comments, and package
+    organization
+  - Augmentation and blending code during refactoring and test stabilization
+  - Checkpoint loading and device-placement logic for experimental models
+  pre_existing:
+  - StyleCariGAN model architecture, paper, pretrained weights, and original research
+    implementation
+  - dlib shape_predictor_68_face_landmarks model
+  - OpenCV, NumPy, PyTorch, Pillow, SQLite, and bcrypt libraries
+  - Team members’ statistical-analysis, desktop-UI, and account/security subsystems
+attribution:
+  based_on: 'StyleCariGAN: Caricature Generation via StyleGAN Feature Map Modulation
+    (SIGGRAPH 2021)'
+  authors:
+  - Wonjong Jang
+  - Gwangjin Ju
+  - Yucheol Jung
+  - Jiaolong Yang
+  - Xin Tong
+  - Seungyong Lee
+  contribution_boundary: The ComicContours team did not create StyleCariGAN. JoJo’s
+    work modernized and integrated the existing research code and built a new landmark-conditioned
+    translation layer around it.
+  license_note: Preserve the upstream StyleCariGAN copyright, citation, and AGPL-3.0
+    license obligations when redistributing code.
+technologies:
+- Python
+- PyTorch
+- CUDA
+- StyleCariGAN
+- dlib
+- OpenCV
+- NumPy
+- Pillow
+- PySide
+- Tkinter
+- SQLite
+- bcrypt
+- Git
+- GitHub Pages
+- Jekyll
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap
+- Linux
+skills:
+- Machine-learning systems integration
+- Computer vision
+- Facial-landmark processing
+- Latent/style representation design
+- Legacy research-code modernization
+- CUDA and PyTorch debugging
+- GPU memory optimization
+- Automated testing
+- Data-pipeline design
+- Image processing
+- Codebase refactoring
+- Technical documentation
+- Accessible web development
+- Static-site deployment
+research:
+- Geometry-conditioned image generation
+- Facial landmark analysis
+- Caricature generation
+- GAN latent and style representations
+- Perceptual feature matching
+- Responsible facial-image processing
+metrics:
+  canonical_test_modules_authored: 14
+  canonical_test_cases_authored: 86
+  facial_landmarks_per_face: 68
+  flattened_landmark_coordinates: 136
+  integrated_commit_files_changed: 92
+  integrated_commit_additions: 4787
+  integrated_commit_deletions: 1263
+  landmark_style_checkpoints_preserved: 5
+  named_application_gan_outputs_preserved: 35
+  bulk_gan_output_images_manifested: 19013
+  innovation_day_demo_date: '2024-05-03'
+links:
+- label: Project website
+  url: https://comiccontours.com/
+- label: Project repository
+  url: https://github.com/Senior-ProjectTeam07/ComicContours
+- label: Integrated GAN branch
+  url: https://github.com/Senior-ProjectTeam07/ComicContours/tree/integrated-gan
+- label: Integrated GAN snapshot commit
+  url: https://github.com/Senior-ProjectTeam07/ComicContours/commit/3a7bc13317d962163235fe4788701e60c28891e7
+- label: Upstream StyleCariGAN
+  url: https://github.com/wonjongg/StyleCariGAN
+- label: StyleCariGAN paper
+  url: https://doi.org/10.1145/3450626.3459860
+sections_manifest: sections.yaml
+tags:
+- machine-learning
+- computer-vision
+- generative-ai
+- pytorch
+- cuda
+- stylecarigan
+- facial-landmarks
+- latent-space
+- opencv
+- testing
+- senior-design
+- linux

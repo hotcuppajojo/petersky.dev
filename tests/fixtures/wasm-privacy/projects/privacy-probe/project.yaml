@@ -1,0 +1,41 @@
+schema_version: "1.0"
+id: privacy-probe
+slug: privacy-probe
+title: Privacy Probe
+subtitle: Synthetic build fixture for visibility-filter acceptance testing.
+project_type: personal
+status: completed
+maturity: prototype
+featured: false
+visibility: public
+summary: Synthetic project used only to verify release-WASM visibility filtering with a positive control.
+role: Automated acceptance-test fixture.
+timeline:
+  start: "2026-01"
+  end: "2026-01"
+  display: January 2026
+problem: Release builds need a non-vacuous check that only public Markdown bodies reach the browser artifact.
+contribution: Exercises the real build script, content compiler, generated Rust, linker, and Trunk optimizer.
+outcomes:
+  - Proves a public control is present while private and draft controls are absent.
+ownership:
+  built:
+    - Synthetic privacy fixture
+  integrated: []
+  modified: []
+  pre_existing: []
+attribution:
+  based_on: Website content-system acceptance criteria.
+  authors: []
+  contribution_boundary: Contains synthetic sentinel text only and no private CKB material.
+  license_note: Internal test fixture; no external artifacts are distributed.
+technologies:
+  - Rust
+skills:
+  - Privacy testing
+research: []
+links: []
+sections_manifest: sections.yaml
+tags:
+  - compiler-test
+  - privacy
